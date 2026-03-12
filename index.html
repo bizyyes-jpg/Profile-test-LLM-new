@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Два пончика и чашка кофе</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FDF8F0;
+            --bg-dark: #F5EDE0;
+            --fg: #2D1810;
+            --fg-muted: #5C4A3D;
+            --accent: #B87333;
+            --accent-light: #D4956A;
+            --card: #FFFFFF;
+            --border: #E5D5C5;
+            --brown-deep: #3D2317;
+            --brown-medium: #5C3D2E;
+            --cream: #FDF8F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav.scrolled {
+            background: rgba(61, 35, 23, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 0.75rem 2rem;
+            box-shadow: 0 4px 30px rgba(45, 24, 16, 0.2);
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link:focus::after {
+            width: 100%;
+        }
+
+        .nav-link:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #3D2317 0%, #5C3D2E 40%, #6B4423 100%);
+            overflow: hidden;
+        }
+
+        .hero-bg-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(184, 115, 51, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(212, 149, 106, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(184, 115, 51, 0.08) 0%, transparent 30%);
+        }
+
+        .hero-noise {
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* Floating elements */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .floating-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            top: 10%;
+            left: -5%;
+            animation-delay: 0s;
+        }
+
+        .floating-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--accent-light);
+            bottom: 20%;
+            right: 5%;
+            animation-delay: -5s;
+        }
+
+        .floating-3 {
+            width: 150px;
+            height: 150px;
+            background: #D4956A;
+            top: 50%;
+            right: 20%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(20px, -30px) scale(1.05);
+            }
+            50% {
+                transform: translate(-10px, 20px) scale(0.95);
+            }
+            75% {
+                transform: translate(15px, 10px) scale(1.02);
+            }
+        }
+
+        /* Hero content animation */
+        .hero-content {
+            opacity: 0;
+            transform: translateY(40px);
+            animation: slideUp 1s ease-out 0.3s forwards;
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(184, 115, 51, 0.2);
+            border: 1px solid rgba(184, 115, 51, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.875rem;
+            color: var(--accent-light);
+            margin-bottom: 1.5rem;
+            animation: fadeIn 1s ease-out 0.5s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Buttons */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-primary:hover {
+            background: #C98B3D;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(184, 115, 51, 0.4);
+        }
+
+        .btn-primary:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(184, 115, 51, 0.5);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            color: var(--cream);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid rgba(253, 248, 240, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(253, 248, 240, 0.1);
+            border-color: var(--accent-light);
+        }
+
+        .btn-secondary:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(184, 115, 51, 0.5);
+        }
+
+        /* Section styles */
+        .section {
+            padding: 6rem 1.5rem;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .section {
+                padding: 8rem 2rem;
+            }
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: var(--brown-deep);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--fg-muted);
+            max-width: 600px;
+        }
+
+        /* About section */
+        .about-section {
+            background: linear-gradient(180deg, var(--bg) 0%, var(--bg-dark) 100%);
+        }
+
+        .about-image-container {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .about-image-container:hover .about-image {
+            transform: scale(1.05);
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            background: var(--brown-deep);
+            color: var(--cream);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+        }
+
+        /* Story cards */
+        .story-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .story-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(45, 24, 16, 0.1);
+            border-color: var(--accent);
+        }
+
+        .story-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Menu section */
+        .menu-section {
+            background: var(--brown-deep);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 10% 90%, rgba(184, 115, 51, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 10%, rgba(212, 149, 106, 0.1) 0%, transparent 30%);
+        }
+
+        .menu-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .menu-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-card-image {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, #8B5A2B 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-card:hover .menu-card-image {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .menu-card-image svg {
+            width: 60px;
+            height: 60px;
+            color: var(--cream);
+        }
+
+        .menu-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-light);
+        }
+
+        .menu-tag {
+            display: inline-block;
+            background: rgba(184, 115, 51, 0.2);
+            color: var(--accent-light);
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Contact section */
+        .contact-section {
+            background: var(--bg);
+            position: relative;
+        }
+
+        .contact-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            box-shadow: 0 16px 48px rgba(45, 24, 16, 0.1);
+        }
+
+        .contact-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card:hover .contact-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hours-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Map placeholder */
+        .map-container {
+            border-radius: 16px;
+            overflow: hidden;
+            height: 300px;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #E5D5C5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .map-pin {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .map-pin svg {
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: rotate(-45deg) translateY(0); }
+            50% { transform: rotate(-45deg) translateY(-10px); }
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--brown-deep);
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: rgba(253, 248, 240, 0.6);
+            font-size: 0.875rem;
+        }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* Mobile nav */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--brown-deep);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu .nav-link {
+            font-size: 1.5rem;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 0.5rem;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--cream);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            .nav-links-desktop {
+                display: none;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(253, 248, 240, 0.5);
+            font-size: 0.75rem;
+            animation: fadeIn 1s ease-out 1s forwards;
+            opacity: 0;
+        }
+
+        .scroll-indicator-mouse {
+            width: 24px;
+            height: 40px;
+            border: 2px solid rgba(253, 248, 240, 0.3);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .scroll-indicator-mouse::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 2px;
+            animation: scrollMouse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollMouse {
+            0%, 100% { opacity: 1; top: 8px; }
+            50% { opacity: 0.3; top: 20px; }
+        }
+
+        /* Focus visible */
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav" role="navigation" aria-label="Основная навигация">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#" class="font-display text-xl font-bold text-[var(--cream)]">
+                Два пончика
+            </a>
+            
+            <div class="nav-links-desktop flex items-center gap-8">
+                <a href="#about" class="nav-link">О нас</a>
+                <a href="#menu" class="nav-link">Меню</a>
+                <a href="#contact" class="nav-link">Контакты</a>
+                <a href="#contact" class="btn-primary text-sm py-2 px-4">Забронировать</a>
+            </div>
+
+            <button class="hamburger" id="hamburger" aria-label="Открыть меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true">
+        <a href="#about" class="nav-link">О нас</a>
+        <a href="#menu" class="nav-link">Меню</a>
+        <a href="#contact" class="nav-link">Контакты</a>
+        <a href="#contact" class="btn-primary">Забронировать</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-noise"></div>
+        
+        <!-- Floating elements -->
+        <div class="floating-element floating-1"></div>
+        <div class="floating-element floating-2"></div>
+        <div class="floating-element floating-3"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="max-w-3xl">
+                <div class="hero-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    Лучшая кофейня города с 2018 года
+                </div>
+
+                <div class="hero-content">
+                    <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-[var(--cream)] leading-tight mb-6">
+                        Два пончика<br>
+                        <span class="text-[var(--accent-light)]">и чашка кофе</span>
+                    </h1>
+                    
+                    <p class="text-xl md:text-2xl text-[rgba(253,248,240,0.7)] mb-10 max-w-xl leading-relaxed">
+                        Место, где каждый глоток — это путешествие, а каждый пончик — маленькое произведение искусства
+                    </p>
+
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#menu" class="btn-primary">
+                            Смотреть меню
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                        <a href="#about" class="btn-secondary">
+                            Наша история
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="scroll-indicator-mouse"></div>
+            <span>Прокрутите вниз</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div>
+                    <span class="text-[var(--accent)] font-semibold text-sm uppercase tracking-wider mb-4 block reveal">О нашей кофейне</span>
+                    <h2 class="section-title font-display reveal reveal-delay-1">
+                        История, начавшаяся с любви к кофе
+                    </h2>
+                    <p class="section-subtitle mb-8 reveal reveal-delay-2">
+                        Мы открыли свои двери в 2018 году с простой идеей: создать место, где люди могут насладиться исключительным кофе и свежайшими пончиками в уютной атмосфере.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="story-item reveal reveal-delay-2">
+                            <div class="story-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg text-[var(--brown-deep)] mb-1">Свежая обжарка</h3>
+                                <p class="text-[var(--fg-muted)]">Каждое зерно обжариваем прямо здесь, чтобы вы получили идеальный вкус</p>
+                            </div>
+                        </div>
+
+                        <div class="story-item reveal reveal-delay-3">
+                            <div class="story-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg text-[var(--brown-deep)] mb-1">Сделано с любовью</h3>
+                                <p class="text-[var(--fg-muted)]">Наши пончики готовятся вручную каждое утро из лучших ингредиентов</p>
+                            </div>
+                        </div>
+
+                        <div class="story-item reveal reveal-delay-4">
+                            <div class="story-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg text-[var(--brown-deep)] mb-1">Место для всех</h3>
+                                <p class="text-[var(--fg-muted)]">Уютная атмосфера для работы, встреч или тихого утра с книгой</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <div class="about-image-container">
+                        <div class="w-full h-full bg-gradient-to-br from-[var(--brown-medium)] to-[var(--brown-deep)] flex items-center justify-center">
+                            <svg width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="var(--accent-light)" stroke-width="1" class="opacity-30">
+                                <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                                <line x1="6" y1="1" x2="6" y2="4"/>
+                                <line x1="10" y1="1" x2="10" y2="4"/>
+                                <line x1="14" y1="1" x2="14" y2="4"/>
+                            </svg>
+                        </div>
+                        <div class="about-badge">
+                            <span class="text-3xl font-bold font-display">6+</span>
+                            <span class="block text-sm opacity-80">лет с вами</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section menu-section" id="menu">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-[var(--accent-light)] font-semibold text-sm uppercase tracking-wider mb-4 block reveal">Наше меню</span>
+                <h2 class="section-title font-display text-[var(--cream)] reveal reveal-delay-1">
+                    Фирменные напитки
+                </h2>
+                <p class="section-subtitle text-center mx-auto text-[rgba(253,248,240,0.6)] mt-4 reveal reveal-delay-2">
+                    Каждый напиток создан нашими бариста с особой заботой о вкусе
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Menu Card 1 -->
+                <div class="menu-card reveal reveal-delay-1">
+                    <div class="menu-card-image">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                            <line x1="6" y1="1" x2="6" y2="4"/>
+                            <line x1="10" y1="1" x2="10" y2="4"/>
+                            <line x1="14" y1="1" x2="14" y2="4"/>
+                        </svg>
+                    </div>
+                    <span class="menu-tag">Хит</span>
+                    <h3 class="font-display text-xl font-semibold text-[var(--cream)] mt-3 mb-2">Карамельный латте</h3>
+                    <p class="text-[rgba(253,248,240,0.5)] text-sm mb-4">Нежный эспрессо с карамельным сиропом и воздушной молочной пенкой</p>
+                    <div class="flex items-center justify-between">
+                        <span class="menu-price">289 ₽</span>
+                        <button class="text-[var(--accent-light)] hover:text-[var(--cream)] transition-colors text-sm font-medium">
+                            Заказать
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu Card 2 -->
+                <div class="menu-card reveal reveal-delay-2">
+                    <div class="menu-card-image">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </div>
+                    <span class="menu-tag">Новинка</span>
+                    <h3 class="font-display text-xl font-semibold text-[var(--cream)] mt-3 mb-2">Флэт уайт</h3>
+                    <p class="text-[rgba(253,248,240,0.5)] text-sm mb-4">Двойной эспрессо с бархатистым молоком для настоящих ценителей</p>
+                    <div class="flex items-center justify-between">
+                        <span class="menu-price">319 ₽</span>
+                        <button class="text-[var(--accent-light)] hover:text-[var(--cream)] transition-colors text-sm font-medium">
+                            Заказать
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu Card 3 -->
+                <div class="menu-card reveal reveal-delay-3">
+                    <div class="menu-card-image">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <span class="menu-tag">Сезонный</span>
+                    <h3 class="font-display text-xl font-semibold text-[var(--cream)] mt-3 mb-2">Кленовый раф</h3>
+                    <p class="text-[rgba(253,248,240,0.5)] text-sm mb-4">Сливочный раф с натуральным кленовым сиропом и корицей</p>
+                    <div class="flex items-center justify-between">
+                        <span class="menu-price">349 ₽</span>
+                        <button class="text-[var(--accent-light)] hover:text-[var(--cream)] transition-colors text-sm font-medium">
+                            Заказать
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu Card 4 -->
+                <div class="menu-card reveal reveal-delay-4">
+                    <div class="menu-card-image">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                    </div>
+                    <span class="menu-tag">Авторский</span>
+                    <h3 class="font-display text-xl font-semibold text-[var(--cream)] mt-3 mb-2">Пончик-капучино</h3>
+                    <p class="text-[rgba(253,248,240,0.5)] text-sm mb-4">Наш эксклюзив: капучино с нотками ванильного пончика</p>
+                    <div class="flex items-center justify-between">
+                        <span class="menu-price">379 ₽</span>
+                        <button class="text-[var(--accent-light)] hover:text-[var(--cream)] transition-colors text-sm font-medium">
+                            Заказать
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 reveal">
+                <a href="#" class="btn-secondary">
+                    Полное меню
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-[var(--accent)] font-semibold text-sm uppercase tracking-wider mb-4 block reveal">Контакты</span>
+                <h2 class="section-title font-display reveal reveal-delay-1">
+                    Ждём вас в гости
+                </h2>
+                <p class="section-subtitle text-center mx-auto mt-4 reveal reveal-delay-2">
+                    Найдите нас в самом сердце города
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-6 mb-8">
+                <!-- Address Card -->
+                <div class="contact-card reveal reveal-delay-1">
+                    <div class="contact-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-[var(--brown-deep)] mb-2">Адрес</h3>
+                    <p class="text-[var(--fg-muted)]">
+                        ул. Кофейная, д. 42<br>
+                        Москва, Россия
+                    </p>
+                    <a href="#" class="text-[var(--accent)] font-medium mt-4 inline-block hover:underline">
+                        Построить маршрут
+                    </a>
+                </div>
+
+                <!-- Hours Card -->
+                <div class="contact-card reveal reveal-delay-2">
+                    <div class="contact-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12,6 12,12 16,14"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-[var(--brown-deep)] mb-4">Часы работы</h3>
+                    <div class="space-y-1">
+                        <div class="hours-item">
+                            <span class="text-[var(--fg-muted)]">Пн - Пт</span>
+                            <span class="font-medium text-[var(--brown-deep)]">7:00 - 22:00</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="text-[var(--fg-muted)]">Суббота</span>
+                            <span class="font-medium text-[var(--brown-deep)]">8:00 - 23:00</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="text-[var(--fg-muted)]">Воскресенье</span>
+                            <span class="font-medium text-[var(--brown-deep)]">9:00 - 21:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phone Card -->
+                <div class="contact-card reveal reveal-delay-3">
+                    <div class="contact-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-[var(--brown-deep)] mb-2">Связаться с нами</h3>
+                    <p class="text-[var(--fg-muted)] mb-3">
+                        Бронирование столиков и заказы
+                    </p>
+                    <a href="tel:+74951234567" class="text-[var(--accent)] font-semibold text-lg hover:underline block">
+                        +7 (495) 123-45-67
+                    </a>
+                    <a href="mailto:hello@donuts-coffee.ru" class="text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors text-sm">
+                        hello@donuts-coffee.ru
+                    </a>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="map-container reveal">
+                <div class="map-pin">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="max-w-7xl mx-auto">
+            <div class="footer-logo font-display">Два пончика и чашка кофе</div>
+            <p class="footer-text mb-6">Создаём моменты счастья с каждым глотком</p>
+            <div class="flex justify-center gap-6 mb-6">
+                <a href="#" class="text-[rgba(253,248,240,0.6)] hover:text-[var(--accent-light)] transition-colors" aria-label="Instagram">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                </a>
+                <a href="#" class="text-[rgba(253,248,240,0.6)] hover:text-[var(--accent-light)] transition-colors" aria-label="Telegram">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                    </svg>
+                </a>
+                <a href="#" class="text-[rgba(253,248,240,0.6)] hover:text-[var(--accent-light)] transition-colors" aria-label="VK">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+                        <polygon points="9.75,15.02 15.5,11.75 9.75,8.48"/>
+                    </svg>
+                </a>
+            </div>
+            <p class="footer-text text-xs">
+                2024 Два пончика и чашка кофе. Все права защищены.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize variables first
+        const nav = document.getElementById('nav');
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        // Scroll handler for nav
+        function handleScroll() {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        }
+
+        window.addEventListener('scroll', handleScroll);
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const isActive = hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', isActive);
+            document.body.style.overflow = isActive ? 'hidden' : '';
+        }
+
+        hamburger.addEventListener('click', toggleMobileMenu);
+
+        // Close mobile menu on link click
+        mobileLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Intersection Observer for reveal animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(function(el) {
+            observer.observe(el);
+        });
+
+        // Keyboard accessibility for mobile menu
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+                hamburger.focus();
+            }
+        });
+    </script>
+</body>
+</html>
